@@ -13,3 +13,5 @@ build/
 coverage.xml
 junit.xml
 .ty_cache/
+
+site/

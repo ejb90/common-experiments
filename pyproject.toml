@@ -9,6 +9,7 @@ requires-python = ">=3.12"
 dependencies = ["common-analysis>=0.1.0", "common-workflows>=0.1.0"]
 
 [project.urls]
+Documentation = "https://ejb90.github.io/common-experiments/"
 Repository = "https://github.com/ejb90/common-experiments"
 
 [build-system]
@@ -19,6 +20,7 @@ build-backend = "hatchling.build"
 packages = ["src/common_experiments"]
 
 [dependency-groups]
+docs = ["mkdocs>=1.6,<2", "mkdocs-material>=9.8,<10"]
 dev = ["pytest>=9,<10", "pytest-cov>=7,<8", "ruff>=0.14,<1", "ty>=1.1,<2"]
 
 [tool.uv.sources]
