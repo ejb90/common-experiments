@@ -1,0 +1,52 @@
+[project]
+name = "common-experiments"
+version = "0.1.0"
+description = "Experiment collections linking workflow results to analysis runs"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE.md"]
+requires-python = ">=3.12"
+dependencies = ["common-analysis>=0.1.0", "common-workflows>=0.1.0"]
+
+[project.urls]
+Repository = "https://github.com/ejb90/common-experiments"
+
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/common_experiments"]
+
+[dependency-groups]
+dev = ["pytest>=9,<10", "pytest-cov>=7,<8", "ruff>=0.14,<1", "ty>=1.1,<2"]
+
+[tool.uv.sources]
+common-analysis = { git = "https://github.com/ejb90/common-analysis.git", rev = "86e1c1b61329199c6111aa8668b5b277ce8adbef" }
+common-workflows = { git = "https://github.com/ejb90/common-workflows.git", rev = "a9bbda3359ca4ba2cf42349bbdf034a4b6e6f600" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-config --strict-markers"
+
+[tool.coverage.run]
+branch = true
+source = ["common_experiments"]
+
+[tool.coverage.report]
+show_missing = true
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "W", "I", "B", "C4", "UP", "SIM", "RUF"]
+
+[tool.ty.analysis]
+strict-equality-semantics = true
+strict-generic-narrowing = true
+
+[tool.ty.rules]
+blanket-ignore-comment = "error"
+possibly-missing-import = "error"
+possibly-unresolved-reference = "error"
